@@ -803,6 +803,17 @@
       ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
       delay: 0.2
     });
+
+    // Photos load async and change section heights after ScrollTrigger's
+    // initial measurements, which desyncs every trigger below them —
+    // recalculate once every image has actually finished loading.
+    const imgs = Array.from(document.images);
+    Promise.all(imgs.map(img => img.complete ? Promise.resolve() : new Promise(res => {
+      img.addEventListener('load', res, { once: true });
+      img.addEventListener('error', res, { once: true });
+    }))).then(() => ScrollTrigger.refresh());
+
+    window.addEventListener('load', () => ScrollTrigger.refresh());
   }
 </script>
 </body>
