@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tena Pro Services | House Cleaning in Melbourne, FL</title>
+<meta name="description" content="Professional house cleaning in Melbourne, FL and surrounding areas. Regular cleaning, deep cleaning, move in/out, commercial, and Airbnb turnover cleaning. Excellence in every detail.">
+<link rel="icon" type="image/png" href="logo-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,900&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.23/dist/lenis.css">
+<script src="https://unpkg.com/lenis@1.3.23/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/split-type"></script>
+
+<style>
+  :root{
+    --bg:#FAF9F6;
+    --bg-elevated:#F1EEE7;
+    --surface:#EDE8DD;
+    --text:#15181C;
+    --text-muted:#4B5158;
+    --accent:#C9A96A;
+    --accent-hover:#DCC08A;
+    --accent-deep:#B4924F;
+    --hairline:rgba(21,24,28,0.12);
+    --ease:cubic-bezier(0.22,1,0.36,1);
+    --max:1240px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Newsreader',serif;
+    font-size:1rem;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;background:linear-gradient(135deg,var(--surface) 0%, var(--bg-elevated) 100%);min-height:200px;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;margin:0;padding:0;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+  .wrap{max-width:var(--max);margin-inline:auto;padding-inline:24px;}
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:900;
+    letter-spacing:-0.01em;
+    margin:0;
+    color:var(--text);
+  }
+  h1{font-size:clamp(2.25rem,6vw,5rem); font-weight:300; line-height:1.05;}
+  h1 em{font-style:normal; font-weight:900; color:var(--accent-deep);}
+  h2{font-size:clamp(1.75rem,4vw,3.5rem); line-height:1.1;}
+  h3{font-size:clamp(1.125rem,2vw,1.5rem); font-weight:600;}
+  p{margin:0;}
+  .lede{font-size:clamp(1rem,1.5vw,1.125rem); color:var(--text-muted); line-height:1.7;}
+  .eyebrow{
+    display:inline-block;
+    font-family:'Newsreader',serif;
+    font-style:italic;
+    font-size:0.8rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent-deep);
+    margin-bottom:16px;
+  }
+
+  /* ---------- layout rhythm ---------- */
+  section{padding-block:60px;}
+  @media (min-width:768px){ section{padding-block:96px;} }
+  @media (min-width:1024px){ section{padding-block:140px;} }
+
+  .section--alt{background:var(--bg-elevated);}
+
+  .section-head{max-width:640px; margin-bottom:56px;}
+  .section-head.center{margin-inline:auto; text-align:center;}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:16px 32px;
+    font-family:'Newsreader',serif;
+    font-size:1rem;
+    font-weight:500;
+    letter-spacing:0.02em;
+    border-radius:2px;
+    transition:background-color .35s var(--ease), color .35s var(--ease), transform .35s var(--ease), border-color .35s var(--ease);
+    white-space:nowrap;
+  }
+  .btn-primary{
+    background:var(--text);
+    color:var(--accent);
+  }
+  .btn-primary:hover{
+    background:var(--accent);
+    color:var(--text);
+    transform:translateY(-2px);
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--text);
+    border:1px solid var(--hairline);
+  }
+  .btn-ghost:hover{
+    border-color:var(--accent-deep);
+    color:var(--accent-deep);
+    transform:translateY(-2px);
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(250,249,246,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--hairline);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:84px;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand-mark{width:40px; height:40px; flex:none; object-fit:contain; background:none; min-height:0;}
+  .brand-word{font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; letter-spacing:0.02em; line-height:1.1;}
+  .brand-word span{display:block; font-size:0.6rem; letter-spacing:0.28em; color:var(--accent-deep); font-family:'Newsreader',serif; font-style:italic; margin-top:2px;}
+
+  .nav-links{display:none; align-items:center; gap:40px;}
+  .nav-links a{
+    position:relative; font-size:0.95rem; color:var(--text);
+    padding-block:6px;
+  }
+  .nav-links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:1px;
+    background:var(--accent-deep); transform:scaleX(0); transform-origin:right;
+    transition:transform .35s var(--ease);
+  }
+  .nav-links a:hover::after{transform:scaleX(1); transform-origin:left;}
+
+  .nav-right{display:flex; align-items:center; gap:24px;}
+  .nav-phone{display:none; font-size:0.95rem; font-weight:500;}
+  .nav-phone:hover{color:var(--accent-deep);}
+
+  .burger{display:flex; flex-direction:column; gap:5px; width:26px; padding:6px 0;}
+  .burger span{display:block; height:2px; background:var(--text); transition:transform .3s var(--ease), opacity .3s var(--ease);}
+
+  .mobile-nav{
+    position:fixed; inset:84px 0 0 0; background:var(--bg);
+    display:flex; flex-direction:column; padding:32px 24px;
+    transform:translateY(-8px); opacity:0; pointer-events:none;
+    transition:opacity .35s var(--ease), transform .35s var(--ease);
+    z-index:99;
+  }
+  .mobile-nav.open{opacity:1; transform:translateY(0); pointer-events:auto;}
+  .mobile-nav a{
+    font-family:'Fraunces',serif; font-size:1.75rem; font-weight:500;
+    padding-block:14px; border-bottom:1px solid var(--hairline);
+  }
+  .mobile-nav .btn{margin-top:24px; justify-content:center;}
+
+  @media (min-width:1024px){
+    .nav-links{display:flex;}
+    .nav-phone{display:block;}
+    .burger{display:none;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding-top:calc(84px + 60px);
+  }
+  @media (min-width:768px){ .hero{padding-top:calc(84px + 40px);} }
+  .hero-grid{
+    display:flex; flex-direction:column; gap:40px;
+  }
+  .hero-visual{order:-1; border-radius:4px; overflow:hidden; position:relative; aspect-ratio:4/3;}
+  .hero-visual img{
+    width:100%; height:100%; object-fit:cover;
+    filter:grayscale(8%) contrast(1.04) saturate(0.92);
+  }
+  .hero-visual::after{
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(155deg, rgba(21,24,28,0.28), rgba(201,169,106,0.14) 60%, transparent);
+    mix-blend-mode:multiply;
+  }
+  .hero-text{max-width:560px;}
+  .hero-text .lede{margin-top:24px; max-width:460px;}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:16px; margin-top:36px;}
+  .hero-stats{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+    margin-top:64px; padding-top:32px; border-top:1px solid var(--hairline);
+  }
+  .hero-stat b{display:block; font-family:'Fraunces',serif; font-size:clamp(1.5rem,3vw,2.25rem); font-weight:600; color:var(--accent-deep);}
+  .hero-stat span{font-size:0.8rem; letter-spacing:0.06em; color:var(--text-muted); text-transform:uppercase;}
+
+  @media (min-width:1024px){
+    .hero-grid{flex-direction:row; align-items:center; gap:64px;}
+    .hero-visual{order:1; flex:0 0 44%; aspect-ratio:3/4;}
+    .hero-text{flex:0 0 52%; max-width:none;}
+  }
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid; gap:48px;}
+  .about-photo{border-radius:4px; overflow:hidden; aspect-ratio:4/3;}
+  .about-photo img{width:100%; height:100%; object-fit:cover; filter:grayscale(6%) contrast(1.03);}
+  .about-stats{display:flex; gap:40px; margin-top:40px; flex-wrap:wrap;}
+  .about-stats div b{display:block; font-family:'Fraunces',serif; font-size:2rem; font-weight:600; color:var(--accent-deep);}
+  .about-stats div span{font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-muted);}
+  @media (min-width:1024px){
+    .about-grid{grid-template-columns:1fr 1fr; align-items:center; gap:80px;}
+  }
+
+  /* ---------- icons ---------- */
+  .icon{width:22px; height:22px; color:var(--accent-deep); opacity:0.85; stroke:currentColor; fill:none; stroke-width:1.5;}
+
+  /* ---------- services ---------- */
+  .services-grid{display:grid; grid-template-columns:1fr; gap:1px; background:var(--hairline); border:1px solid var(--hairline); margin-top:16px;}
+  .service-card{
+    background:var(--bg); padding:40px 32px;
+    transition:background-color .35s var(--ease), transform .35s var(--ease);
+  }
+  .service-card:hover{background:var(--bg-elevated); transform:translateY(-2px);}
+  .service-card .icon-wrap{
+    width:48px; height:48px; border:1px solid var(--hairline); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; margin-bottom:24px;
+    transition:border-color .35s var(--ease);
+  }
+  .service-card:hover .icon-wrap{border-color:var(--accent-deep);}
+  .service-card h3{margin-bottom:12px;}
+  .service-card p{color:var(--text-muted); font-size:0.98rem;}
+  @media (min-width:640px){ .services-grid{grid-template-columns:1fr 1fr;} }
+  @media (min-width:1024px){ .services-grid{grid-template-columns:repeat(3,1fr);} }
+
+  /* ---------- guarantee ---------- */
+  .guarantee{
+    background:var(--text); color:var(--bg);
+    border-radius:4px; padding:56px 32px;
+    margin-top:16px;
+  }
+  .guarantee blockquote{
+    margin:0; font-family:'Fraunces',serif; font-weight:300; font-style:italic;
+    font-size:clamp(1.25rem,2.6vw,1.75rem); line-height:1.5; color:var(--bg);
+  }
+  .guarantee blockquote::before{content:'\201C';}
+  .guarantee blockquote::after{content:'\201D';}
+  .guarantee-points{
+    display:grid; gap:32px; margin-top:56px;
+  }
+  .guarantee-points div{border-top:1px solid rgba(250,249,246,0.18); padding-top:20px;}
+  .guarantee-points h4{color:var(--accent); font-family:'Fraunces',serif; font-size:1.1rem; font-weight:600; margin-bottom:8px;}
+  .guarantee-points p{color:rgba(250,249,246,0.7); font-size:0.95rem;}
+  @media (min-width:768px){ .guarantee-points{grid-template-columns:repeat(3,1fr);} }
+
+  /* ---------- testimonials ---------- */
+  .testi-grid{display:grid; gap:32px; margin-top:16px;}
+  .testi-card{
+    background:var(--bg); border:1px solid var(--hairline); border-radius:4px;
+    padding:32px; transition:border-color .35s var(--ease), transform .35s var(--ease);
+  }
+  .testi-card:hover{border-color:var(--accent-deep); transform:translateY(-3px);}
+  .testi-card p{font-size:1rem; color:var(--text); line-height:1.7;}
+  .testi-who{display:flex; align-items:center; gap:12px; margin-top:24px;}
+  .testi-who img{width:44px; height:44px; border-radius:50%; object-fit:cover;}
+  .testi-who b{display:block; font-size:0.92rem;}
+  .testi-who span{font-size:0.8rem; color:var(--text-muted);}
+  .stars{display:flex; gap:4px; margin-bottom:16px;}
+  @media (min-width:1024px){ .testi-grid{grid-template-columns:repeat(3,1fr);} }
+
+  /* ---------- service area ---------- */
+  .area-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--hairline); border:1px solid var(--hairline); margin-top:16px;}
+  .area-item{
+    background:var(--bg); padding:24px 20px; display:flex; align-items:center; gap:12px;
+    transition:background-color .35s var(--ease);
+  }
+  .area-item:hover{background:var(--bg-elevated);}
+  .area-item span{font-family:'Fraunces',serif; font-size:1.05rem; font-weight:500;}
+  .area-note{margin-top:24px; color:var(--text-muted); font-size:0.9rem;}
+  @media (min-width:640px){ .area-grid{grid-template-columns:repeat(4,1fr);} }
+
+  /* ---------- other services ---------- */
+  .other-wrap{
+    display:flex; flex-direction:column; gap:32px; align-items:flex-start;
+  }
+  .other-list{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;}
+  .other-list li{
+    border:1px solid var(--hairline); padding:8px 16px; border-radius:999px;
+    font-size:0.85rem; letter-spacing:0.02em; color:var(--text-muted);
+  }
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid; gap:56px;}
+  .contact-info{display:flex; flex-direction:column; gap:24px;}
+  .contact-row{display:flex; align-items:center; gap:14px; padding-block:16px; border-top:1px solid var(--hairline);}
+  .contact-row:hover{color:var(--accent-deep);}
+  .contact-row b{font-size:1rem;}
+
+  form{display:grid; gap:20px;}
+  .field{display:flex; flex-direction:column; gap:8px;}
+  .field label{font-size:0.8rem; letter-spacing:0.05em; text-transform:uppercase; color:var(--text-muted);}
+  .field input, .field select, .field textarea{
+    font-family:'Newsreader',serif; font-size:1rem;
+    padding:14px 16px; background:var(--bg); border:1px solid var(--hairline); border-radius:2px;
+    color:var(--text); transition:border-color .3s var(--ease);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color:var(--accent-deep);
+  }
+  .field textarea{resize:vertical; min-height:110px;}
+  .form-note{font-size:0.82rem; color:var(--text-muted);}
+
+  @media (min-width:1024px){
+    .contact-grid{grid-template-columns:0.85fr 1.15fr; gap:96px;}
+  }
+
+  /* ---------- footer ---------- */
+  footer{background:var(--text); color:rgba(250,249,246,0.72); padding-block:64px 32px;}
+  .footer-top{display:flex; flex-direction:column; gap:40px; padding-bottom:40px; border-bottom:1px solid rgba(250,249,246,0.14);}
+  .footer-brand{display:flex; align-items:center; gap:12px;}
+  .footer-brand .brand-word{color:var(--bg);}
+  .footer-brand .brand-word span{color:var(--accent);}
+  .footer-cols{display:grid; grid-template-columns:1fr; gap:32px;}
+  .footer-cols h5{font-size:0.8rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent); margin-bottom:16px; font-family:'Newsreader',serif; font-style:italic;}
+  .footer-cols a{display:block; padding-block:6px; font-size:0.92rem; transition:color .3s var(--ease);}
+  .footer-cols a:hover{color:var(--accent);}
+  .socials{display:flex; gap:16px; margin-top:8px;}
+  .socials a{
+    width:38px; height:38px; border:1px solid rgba(250,249,246,0.22); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    transition:border-color .3s var(--ease), background-color .3s var(--ease);
+  }
+  .socials a:hover{border-color:var(--accent); background:rgba(201,169,106,0.1);}
+  .footer-bottom{display:flex; flex-direction:column; gap:8px; padding-top:24px; font-size:0.8rem;}
+  @media (min-width:768px){
+    .footer-cols{grid-template-columns:repeat(3,1fr);}
+    .footer-bottom{flex-direction:row; justify-content:space-between;}
+  }
+
+  /* reveal targets stay visible without JS / no-JS fallback */
+  .reveal{opacity:1;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img class="brand-mark" src="logo-icon.png" alt="Tena Pro Services">
+      <span class="brand-word">TENA PRO<span>SERVICES</span></span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#areas">Service Area</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+      <a class="nav-phone" href="tel:+13218316717">(321) 831-6717</a>
+      <a class="btn btn-primary" href="#contact">Get a Quote</a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#areas">Service Area</a>
+  <a href="#contact">Contact</a>
+  <a class="nav-phone" href="tel:+13218316717" style="display:block; margin-top:8px;">(321) 831-6717</a>
+  <a class="btn btn-primary" href="#contact">Get a Quote</a>
+</div>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1000&q=80&auto=format&fit=crop" alt="Bright, spotless living room after a Tena Pro Services deep clean">
+      </div>
+      <div class="hero-text">
+        <p class="eyebrow">Melbourne, FL &amp; Surrounding Areas</p>
+        <h1 class="kinetic">Excellence in <em>Every Detail</em></h1>
+        <p class="lede">Tena Pro Services brings a meticulous, hotel-level standard of cleanliness to homes and businesses across Brevard County — reliable, thorough, and trusted by more than 100 clients.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#contact">Get Your Free Quote</a>
+          <a class="btn btn-ghost" href="tel:+13218316717">Call (321) 831-6717</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>3</b><span>Years of Service</span></div>
+          <div class="hero-stat"><b>100+</b><span>Homes Cleaned</span></div>
+          <div class="hero-stat"><b>6</b><span>Days a Week</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-photo">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=900&q=80&auto=format&fit=crop" alt="Modern well-kept home exterior in a Melbourne, FL neighborhood">
+      </div>
+      <div>
+        <p class="eyebrow">About Tena Pro</p>
+        <h2 class="kinetic">A Reputation Built on Trust, One Home at a Time</h2>
+        <p class="lede" style="margin-top:24px;">Tena Pro Services Corp was founded on a simple idea: cleaning should feel effortless for the client and impeccable in the result. For three years, we've served homeowners, landlords, and business owners throughout Melbourne and the surrounding coastal communities, building our reputation one spotless home at a time. We don't cut corners, we don't rush, and we don't disappear after the job is done — every visit gets the same care as the first. That's why more than 100 clients have trusted us with the spaces that matter most to them.</p>
+        <div class="about-stats">
+          <div><b>3</b><span>Years in Business</span></div>
+          <div><b>100+</b><span>Clients Served</span></div>
+          <div><b>8</b><span>Cities Covered</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section id="services" class="section--alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What We Do</p>
+        <h2 class="kinetic">House Cleaning Services Built Around Your Life</h2>
+        <p class="lede" style="margin-top:20px;">From a quick weekly refresh to a full move-out deep clean, Tena Pro Services adapts to the way you live and work. Every service is fully customizable — tell us what matters most, and we'll build a plan around it.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 20l7-11M11 9l6-6 3 3-6 6M11 9l4 4M6 15l3 3M4 20l3-3"/></svg>
+          </div>
+          <h3>Regular Cleaning</h3>
+          <p>Weekly, bi-weekly, or monthly visits that keep your home consistently spotless — dusting, vacuuming, kitchens, bathrooms, and every detail in between.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M5 3v4M3 5h4M6 17l1.5 3L11 21l-3.5-1L6 23l-1-4-3-1 3.5-1z"/><path d="M14 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/></svg>
+          </div>
+          <h3>Deep Cleaning</h3>
+          <p>A top-to-bottom reset for baseboards, grout, appliances, and every overlooked corner. Ideal before a big event or whenever your home needs extra attention.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="9" width="13" height="8" rx="1"/><path d="M16 12h3l2 3v2h-5z"/><circle cx="7.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg>
+          </div>
+          <h3>Move In / Move Out</h3>
+          <p>A thorough clean for landlords, tenants, buyers, and sellers — leaving every room ready for its next chapter.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg>
+          </div>
+          <h3>Commercial Cleaning</h3>
+          <p>Reliable cleaning for offices, retail stores, and small businesses, scheduled around your hours so your space always makes the right impression.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l3 3"/></svg>
+          </div>
+          <h3>Airbnb &amp; Vacation Rentals</h3>
+          <p>Fast, dependable turnovers between guests, so every check-in feels like the very first one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GUARANTEE ================= -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Our Promise</p>
+        <h2 class="kinetic">Your Satisfaction Is Our Priority</h2>
+      </div>
+      <div class="guarantee">
+        <blockquote>At Tena Pro, we take pride in delivering quality workmanship and exceptional service. If something doesn't meet your expectations, let us know — we'll work with you to make it right.</blockquote>
+        <div class="guarantee-points">
+          <div>
+            <h4>Consistent Quality</h4>
+            <p>The same high standard, every single visit — no shortcuts, no surprises.</p>
+          </div>
+          <div>
+            <h4>Clear Communication</h4>
+            <p>Easy to reach, easy to schedule, and always responsive to your needs.</p>
+          </div>
+          <div>
+            <h4>Flexible Scheduling</h4>
+            <p>Open Monday through Saturday to fit cleaning into your week, not the other way around.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TESTIMONIALS ================= -->
+  <section class="section--alt">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="eyebrow">What Clients Say</p>
+        <h2 class="kinetic">Trusted by Homeowners Across Brevard County</h2>
+      </div>
+      <!-- Placeholder client quotes — swap with real testimonials from the Telegram screenshots -->
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="stars">
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+          </div>
+          <p>"Tena Pro has cleaned our home every two weeks for over a year. They're always on time, always thorough, and our house has never looked better."</p>
+          <div class="testi-who">
+            <img src="https://i.pravatar.cc/100?img=47" alt="Jennifer S.">
+            <div><b>Jennifer S.</b><span>Melbourne, FL</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+          </div>
+          <p>"We use Tena Pro for our Airbnb turnovers and they've never once let us down. Guests constantly comment on how spotless the place is."</p>
+          <div class="testi-who">
+            <img src="https://i.pravatar.cc/100?img=12" alt="Marcus D.">
+            <div><b>Marcus D.</b><span>Cocoa Beach, FL</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+          </div>
+          <p>"Professional from the first call to the final walkthrough. They cleaned our office space and it made a real difference for our team."</p>
+          <div class="testi-who">
+            <img src="https://i.pravatar.cc/100?img=33" alt="Denise K.">
+            <div><b>Denise K.</b><span>Palm Bay, FL</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICE AREA ================= -->
+  <section id="areas">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Service Area</p>
+        <h2 class="kinetic">Proudly Serving Brevard &amp; Indian River County</h2>
+      </div>
+      <div class="area-grid">
+        <div class="area-item"><svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M12 21s7-7.2 7-12a7 7 0 10-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Melbourne</span></div>
+        <div class="area-item"><svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M12 21s7-7.2 7-12a7 7 0 10-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Palm Bay</span></div>
+        <div class="area-item"><svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M12 21s7-7.2 7-12a7 7 0 10-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Satellite Beach</span></div>
+        <div class="area-item"><svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M12 21s7-7.2 7-12a7 7 0 10-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Indialantic</span></div>
+        <div class="area-item"><svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M12 21s7-7.2 7-12a7 7 0 10-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Cocoa Beach</span></div>
+        <div class="area-item"><svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M12 21s7-7.2 7-12a7 7 0 10-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Vero Beach</span></div>
+        <div class="area-item"><svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M12 21s7-7.2 7-12a7 7 0 10-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Sebastian</span></div>
+        <div class="area-item"><svg class="icon" style="width:18px;height:18px;" viewBox="0 0 24 24"><path d="M12 21s7-7.2 7-12a7 7 0 10-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Titusville</span></div>
+      </div>
+      <p class="area-note">Don't see your city listed? Reach out anyway — we may still be able to help.</p>
+    </div>
+  </section>
+
+  <!-- ================= OTHER SERVICES (secondary) ================= -->
+  <section class="section--alt">
+    <div class="wrap other-wrap">
+      <div>
+        <p class="eyebrow">Beyond Cleaning</p>
+        <h3 style="font-family:'Fraunces',serif; font-size:clamp(1.4rem,2.6vw,2rem); font-weight:600;">Ask Us About Our Additional Home Services</h3>
+        <p class="lede" style="margin-top:16px; max-width:640px;">Tena Pro Services also handles select home improvement projects for our cleaning clients — flooring installation, bathroom refreshes, and finishing touches that keep your home looking its best.</p>
+        <ul class="other-list">
+          <li>Porcelain Tile Flooring</li>
+          <li>Vinyl &amp; Laminate Flooring</li>
+          <li>Bathroom Renovation</li>
+          <li>Backsplash Installation</li>
+          <li>Fireplaces</li>
+          <li>Outdoor Living Areas</li>
+        </ul>
+      </div>
+      <a class="btn btn-ghost" href="#contact">Ask About These Services</a>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="kinetic">Ready for a Spotless Home?</h2>
+        <p class="lede" style="margin-top:20px;">Request your free, no-obligation quote today. We'll get back to you quickly to schedule your first cleaning.</p>
+
+        <div class="contact-info" style="margin-top:32px;">
+          <a class="contact-row" href="tel:+13218316717">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.9.33 1.79.63 2.65a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.43-1.2a2 2 0 012.11-.45c.86.3 1.75.51 2.65.63A2 2 0 0122 16.92z"/></svg>
+            <b>(321) 831-6717</b>
+          </a>
+          <a class="contact-row" href="mailto:tenaproservices@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
+            <b>tenaproservices@gmail.com</b>
+          </a>
+          <a class="contact-row" href="https://instagram.com/tenaproservices" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            <b>@tenaproservices</b>
+          </a>
+          <a class="contact-row" href="https://facebook.com/tenaproservices" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M15 4h-2a4 4 0 00-4 4v3H7v4h2v7h4v-7h3l1-4h-4V8a1 1 0 011-1h3z"/></svg>
+            <b>Tena Pro Services</b>
+          </a>
+          <div class="contact-row" style="border-bottom:1px solid var(--hairline); padding-bottom:16px;">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <b>Monday – Saturday</b>
+          </div>
+        </div>
+      </div>
+
+      <form action="mailto:tenaproservices@gmail.com" method="post" enctype="text/plain">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" name="Name" type="text" required placeholder="Jane Smith">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="Email" type="email" required placeholder="jane@email.com">
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="Phone" type="tel" placeholder="(321) 000-0000">
+        </div>
+        <div class="field">
+          <label for="service">Service Needed</label>
+          <select id="service" name="Service">
+            <option>Regular Cleaning</option>
+            <option>Deep Cleaning</option>
+            <option>Move In / Move Out</option>
+            <option>Commercial Cleaning</option>
+            <option>Airbnb / Vacation Rental</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="Message" placeholder="Tell us a bit about your space and what you need..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="justify-content:center;">Send My Quote Request</button>
+        <p class="form-note">No fixed pricing online — every quote is tailored to your space. We typically respond within one business day.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="brand-mark" src="logo-icon.png" alt="Tena Pro Services">
+        <span class="brand-word">TENA PRO<span>SERVICES</span></span>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <h5>Navigate</h5>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#areas">Service Area</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <div>
+          <h5>Services</h5>
+          <a href="#services">Regular Cleaning</a>
+          <a href="#services">Deep Cleaning</a>
+          <a href="#services">Move In / Move Out</a>
+          <a href="#services">Commercial &amp; Airbnb</a>
+        </div>
+        <div>
+          <h5>Connect</h5>
+          <a href="tel:+13218316717">(321) 831-6717</a>
+          <a href="mailto:tenaproservices@gmail.com">tenaproservices@gmail.com</a>
+          <div class="socials">
+            <a href="https://instagram.com/tenaproservices" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg class="icon" style="color:var(--accent);" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            </a>
+            <a href="https://facebook.com/tenaproservices" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg class="icon" style="color:var(--accent);" viewBox="0 0 24 24"><path d="M15 4h-2a4 4 0 00-4 4v3H7v4h2v7h4v-7h3l1-4h-4V8a1 1 0 011-1h3z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tena Pro Services Corp. All rights reserved.</span>
+      <span>Melbourne, FL &amp; Surrounding Areas</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const isMobile = window.matchMedia('(max-width: 768px)').matches || 'ontouchstart' in window;
+
+  // Mobile nav toggle
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  if (burgerBtn && mobileNav) {
+    burgerBtn.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      burgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mobileNav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileNav.classList.remove('open');
+        burgerBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+  }
+
+  if (typeof Lenis !== 'undefined' && !isMobile) {
+    try {
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        syncTouch: false,
+      });
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
+      }
+    } catch (e) {}
+  }
+
+  // Headline kinetic (hero + section headlines)
+  if (typeof SplitType !== 'undefined' && typeof gsap !== 'undefined') {
+    try {
+      const heroTitle = new SplitType('.hero .kinetic', { types: 'words' });
+      gsap.from(heroTitle.words, {
+        opacity: 0,
+        y: 30,
+        duration: 1.2,
+        stagger: 0.08,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)'
+      });
+
+      document.querySelectorAll('.kinetic').forEach(el => {
+        if (el.closest('.hero')) return;
+        const split = new SplitType(el, { types: 'words' });
+        gsap.from(split.words, {
+          opacity: 0,
+          y: 30,
+          duration: 0.8,
+          stagger: 0.06,
+          ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          scrollTrigger: { trigger: el, start: 'top 85%' }
+        });
+      });
+    } catch (e) {}
+  }
+
+  // Reveal staggered on scroll
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.utils.toArray('section').forEach(section => {
+      const items = section.querySelectorAll('.service-card, .testi-card, .area-item, .guarantee-points > div, .about-stats > div, .hero-stat, .contact-row');
+      if (!items.length) return;
+      gsap.from(items, {
+        opacity: 0,
+        y: 32,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        }
+      });
+    });
+
+    gsap.from('.hero-visual', {
+      opacity: 0,
+      scale: 0.96,
+      duration: 1,
+      ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      delay: 0.2
+    });
+  }
+</script>
+</body>
+</html>
