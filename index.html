@@ -260,8 +260,15 @@
   @media (min-width:768px){ .guarantee-points{grid-template-columns:repeat(3,1fr);} }
 
   /* ---------- testimonials ---------- */
-  .testi-grid{display:grid; gap:32px; margin-top:16px;}
+  .testi-carousel{margin-top:16px;}
+  .testi-track{
+    display:flex; gap:24px; overflow-x:auto; padding:4px 4px 12px;
+    scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .testi-track::-webkit-scrollbar{display:none;}
   .testi-card{
+    flex:0 0 auto; width:82vw; scroll-snap-align:start;
     background:var(--bg); border:1px solid var(--hairline); border-radius:4px;
     padding:32px; transition:border-color .35s var(--ease), transform .35s var(--ease);
   }
@@ -276,8 +283,21 @@
   }
   .testi-who b{display:block; font-size:0.92rem;}
   .testi-who span{font-size:0.8rem; color:var(--text-muted);}
-  .stars{display:flex; gap:4px; margin-bottom:16px;}
-  @media (min-width:1024px){ .testi-grid{grid-template-columns:repeat(3,1fr);} }
+  .stars{margin-bottom:16px; color:var(--accent-deep); font-size:0.85rem; letter-spacing:3px;}
+  @media (min-width:640px){ .testi-card{width:360px;} }
+
+  .testi-controls{display:flex; align-items:center; justify-content:center; gap:24px; margin-top:32px;}
+  .testi-arrow{
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--hairline); flex:none;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-size:1.2rem; color:var(--text);
+    transition:border-color .3s var(--ease), color .3s var(--ease), transform .3s var(--ease);
+  }
+  .testi-arrow:hover{border-color:var(--accent-deep); color:var(--accent-deep); transform:translateY(-2px);}
+  .testi-counter{
+    font-family:'Newsreader',serif; font-style:italic; font-size:0.85rem;
+    color:var(--text-muted); letter-spacing:0.04em; min-width:64px; text-align:center;
+  }
 
   /* ---------- service area ---------- */
   .area-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--hairline); border:1px solid var(--hairline); margin-top:16px;}
@@ -562,48 +582,88 @@
         <p class="eyebrow">What Clients Say</p>
         <h2 class="kinetic">Trusted by Homeowners Across Brevard County</h2>
       </div>
-      <div class="testi-grid">
-        <div class="testi-card">
-          <div class="stars">
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
+      <div class="testi-carousel">
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"With the holiday season here, the company is busy, but Karol made an effort to get to my house and get it cleaned for me. I just got out of the hospital and I'm unable to clean up. They turned my house pristine — it's spotless, it smells wonderful. I couldn't recommend anyone better than Karol."</p>
+            <div class="testi-who"><div class="testi-avatar">KR</div><div><b>Katherine R.</b><span>Verified Google Review</span></div></div>
           </div>
-          <p>"With the holiday season here, the company is busy, but Karol made an effort to get to my house and get it cleaned for me. I just got out of the hospital and I'm unable to clean up. They turned my house pristine — it's spotless, it smells wonderful. I couldn't recommend anyone better than Karol."</p>
-          <div class="testi-who">
-            <div class="testi-avatar">KR</div>
-            <div><b>Katherine R.</b><span>Verified Google Review</span></div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"They listen to what I am most concerned about, what products to use, etc. Very satisfied — my house is clean without issues or finding problems after they have gone. The first cleaners I have found, and I let go more than 6, as I am very picky, that I have been completely happy with the price, courtesy, and on time."</p>
+            <div class="testi-who"><div class="testi-avatar">SS</div><div><b>Sharon S.</b><span>Verified Google Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Karol and the girls are amazing at their attention to detail when cleaning our home and have always been reliable and great at communication. Our house looks and smells fantastic every week they come. It's a big thing to trust strangers in your home, but I trust them implicitly and wouldn't have anyone else help us."</p>
+            <div class="testi-who"><div class="testi-avatar">AD</div><div><b>Alison D.</b><span>Verified Facebook Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"I can't even put into words how amazing Karol and her team is! They are so great at communication, detail, and care, and their prices are unbeatable for what they offer! My mom was so floored she took so many pictures and can't wait for them to come back!"</p>
+            <div class="testi-who"><div class="testi-avatar">RM</div><div><b>Rachel M.</b><span>Verified Google Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Karoline and her team were so thorough and methodical during my first cleaning with them. My glass stovetop is spotless for the first time in 3 years!! I can't wait to walk into my fresh clean feeling home next time she comes back!"</p>
+            <div class="testi-who"><div class="testi-avatar">EL</div><div><b>Elizabeth L.</b><span>Verified Facebook Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Karol and company did an excellent job cleaning our home! Their attention to detail and fastidiousness really showed. Highly recommend!"</p>
+            <div class="testi-who"><div class="testi-avatar">KS</div><div><b>Kris S.</b><span>Verified Facebook Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Karolaine is absolutely wonderful! Her attention to detail is impeccable! Such a pleasure to know that I can leave everything in her care and the result is sparkling perfection!"</p>
+            <div class="testi-who"><div class="testi-avatar">MM</div><div><b>Mari M.</b><span>Verified Facebook Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"I cannot be more happy with hiring Karolaine to clean our house. She did a fabulous job and was so detailed with it."</p>
+            <div class="testi-who"><div class="testi-avatar">KL</div><div><b>Kaila L.</b><span>Verified Facebook Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Karol and her team did an amazing job! They're thorough, reliable, and left our home spotless. Highly recommend their services!"</p>
+            <div class="testi-who"><div class="testi-avatar">MC</div><div><b>Michell C.</b><span>Verified Google Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"My place looked amazing and smelled so good after they cleaned. And the way they folded the blankets was so cute! My daughters love it."</p>
+            <div class="testi-who"><div class="testi-avatar">FN</div><div><b>Fabiola N.</b><span>Verified Google Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Tena Pro is the best cleaning service I've ever used. They came on short notice, very friendly, with excellent communication. The cost was extremely reasonable for the amount of work needed."</p>
+            <div class="testi-who"><div class="testi-avatar">MS</div><div><b>Mark S.</b><span>Verified Google Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"It has been a pleasure working with Tena Pro! They came to our assistance with minimal notice and did an outstanding job. We highly recommend this company."</p>
+            <div class="testi-who"><div class="testi-avatar">JT</div><div><b>John T.</b><span>Verified Google Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"The two women that came to clean our home were on spot, and took control with cleaning as to how they were taught. Highly recommended."</p>
+            <div class="testi-who"><div class="testi-avatar">DL</div><div><b>Daniel L.</b><span>Verified Google Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"Tena Pro did a wonderful job on my home. The ladies were also so friendly and accommodating."</p>
+            <div class="testi-who"><div class="testi-avatar">AJ</div><div><b>Ashley J.</b><span>Verified Google Review</span></div></div>
+          </div>
+          <div class="testi-card">
+            <div class="stars">★★★★★</div>
+            <p>"All was great, see you next month. I will recommend to friends and family. Thank you!"</p>
+            <div class="testi-who"><div class="testi-avatar">DP</div><div><b>Dena P.</b><span>Verified Google Review</span></div></div>
           </div>
         </div>
-        <div class="testi-card">
-          <div class="stars">
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-          </div>
-          <p>"They listen to what I am most concerned about, what products to use, etc. Very satisfied — my house is clean without issues or finding problems after they have gone. The first cleaners I have found, and I let go more than 6, as I am very picky, that I have been completely happy with the price, courtesy, and on time."</p>
-          <div class="testi-who">
-            <div class="testi-avatar">SS</div>
-            <div><b>Sharon S.</b><span>Verified Google Review</span></div>
-          </div>
-        </div>
-        <div class="testi-card">
-          <div class="stars">
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-            <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
-          </div>
-          <p>"Karol and the girls are amazing at their attention to detail when cleaning our home and have always been reliable and great at communication. Our house looks and smells fantastic every week they come. It's a big thing to trust strangers in your home, but I trust them implicitly and wouldn't have anyone else help us."</p>
-          <div class="testi-who">
-            <div class="testi-avatar">AD</div>
-            <div><b>Alison D.</b><span>Verified Facebook Review</span></div>
-          </div>
+        <div class="testi-controls">
+          <button class="testi-arrow" id="testiPrev" aria-label="Previous testimonial">‹</button>
+          <span class="testi-counter" id="testiCounter">01 / 15</span>
+          <button class="testi-arrow" id="testiNext" aria-label="Next testimonial">›</button>
         </div>
       </div>
     </div>
@@ -761,6 +821,38 @@
         mobileNav.classList.remove('open');
         burgerBtn.setAttribute('aria-expanded', 'false');
       });
+    });
+  }
+
+  // Testimonials carousel
+  const testiTrack = document.getElementById('testiTrack');
+  const testiPrev = document.getElementById('testiPrev');
+  const testiNext = document.getElementById('testiNext');
+  const testiCounter = document.getElementById('testiCounter');
+  if (testiTrack && testiPrev && testiNext && testiCounter) {
+    const cards = Array.from(testiTrack.children);
+    const total = cards.length;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const step = () => cards[0].getBoundingClientRect().width + 24;
+
+    const updateCounter = () => {
+      const idx = Math.round(testiTrack.scrollLeft / step());
+      const clamped = Math.min(total - 1, Math.max(0, idx));
+      testiCounter.textContent = String(clamped + 1).padStart(2, '0') + ' / ' + total;
+    };
+
+    testiPrev.addEventListener('click', () => {
+      testiTrack.scrollBy({ left: -step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    testiNext.addEventListener('click', () => {
+      testiTrack.scrollBy({ left: step(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+
+    let scrollTimer;
+    testiTrack.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(updateCounter, 80);
     });
   }
 
