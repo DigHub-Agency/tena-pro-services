@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tena Pro Services | House Cleaning in Melbourne, FL</title>
-<meta name="description" content="Professional house cleaning in Melbourne, FL and surrounding areas. Regular cleaning, deep cleaning, move in/out, commercial, and Airbnb turnover cleaning. Excellence in every detail.">
+<title>Tena Pro Services | House Cleaning & Renovation in Melbourne, FL</title>
+<meta name="description" content="Professional house cleaning and renovation services in Melbourne, FL and surrounding areas. Regular & deep cleaning, move in/out, commercial, Airbnb turnovers, flooring, and bathroom renovation. Excellence in every detail.">
 <link rel="icon" type="image/png" href="logo-icon.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -268,7 +268,12 @@
   .testi-card:hover{border-color:var(--accent-deep); transform:translateY(-3px);}
   .testi-card p{font-size:1rem; color:var(--text); line-height:1.7;}
   .testi-who{display:flex; align-items:center; gap:12px; margin-top:24px;}
-  .testi-who img{width:44px; height:44px; border-radius:50%; object-fit:cover;}
+  .testi-avatar{
+    width:44px; height:44px; border-radius:50%; flex:none;
+    background:var(--bg-elevated); border:1px solid var(--hairline);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600; font-size:0.95rem; color:var(--accent-deep);
+  }
   .testi-who b{display:block; font-size:0.92rem;}
   .testi-who span{font-size:0.8rem; color:var(--text-muted);}
   .stars{display:flex; gap:4px; margin-bottom:16px;}
@@ -284,16 +289,6 @@
   .area-item span{font-family:'Fraunces',serif; font-size:1.05rem; font-weight:500;}
   .area-note{margin-top:24px; color:var(--text-muted); font-size:0.9rem;}
   @media (min-width:640px){ .area-grid{grid-template-columns:repeat(4,1fr);} }
-
-  /* ---------- other services ---------- */
-  .other-wrap{
-    display:flex; flex-direction:column; gap:32px; align-items:flex-start;
-  }
-  .other-list{display:flex; flex-wrap:wrap; gap:12px; margin-top:24px;}
-  .other-list li{
-    border:1px solid var(--hairline); padding:8px 16px; border-radius:999px;
-    font-size:0.85rem; letter-spacing:0.02em; color:var(--text-muted);
-  }
 
   /* ---------- contact ---------- */
   .contact-grid{display:grid; gap:56px;}
@@ -357,8 +352,9 @@
     </a>
 
     <nav class="nav-links">
+      <a href="#services">Cleaning</a>
+      <a href="#construction">Construction</a>
       <a href="#about">About</a>
-      <a href="#services">Services</a>
       <a href="#areas">Service Area</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -374,8 +370,9 @@
 </header>
 
 <div class="mobile-nav" id="mobileNav">
+  <a href="#services">Cleaning</a>
+  <a href="#construction">Construction</a>
   <a href="#about">About</a>
-  <a href="#services">Services</a>
   <a href="#areas">Service Area</a>
   <a href="#contact">Contact</a>
   <a class="nav-phone" href="tel:+13218316717" style="display:block; margin-top:8px;">(321) 831-6717</a>
@@ -402,25 +399,6 @@
           <div class="hero-stat"><b>3</b><span>Years of Service</span></div>
           <div class="hero-stat"><b>100+</b><span>Homes Cleaned</span></div>
           <div class="hero-stat"><b>6</b><span>Days a Week</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= ABOUT ================= -->
-  <section id="about">
-    <div class="wrap about-grid">
-      <div class="about-photo">
-        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=900&q=80&auto=format&fit=crop" alt="Modern well-kept home exterior in a Melbourne, FL neighborhood">
-      </div>
-      <div>
-        <p class="eyebrow">About Tena Pro</p>
-        <h2 class="kinetic">A Reputation Built on Trust, One Home at a Time</h2>
-        <p class="lede" style="margin-top:24px;">Tena Pro Services Corp was founded on a simple idea: cleaning should feel effortless for the client and impeccable in the result. For three years, we've served homeowners, landlords, and business owners throughout Melbourne and the surrounding coastal communities, building our reputation one spotless home at a time. We don't cut corners, we don't rush, and we don't disappear after the job is done — every visit gets the same care as the first. That's why more than 100 clients have trusted us with the spaces that matter most to them.</p>
-        <div class="about-stats">
-          <div><b>3</b><span>Years in Business</span></div>
-          <div><b>100+</b><span>Clients Served</span></div>
-          <div><b>8</b><span>Cities Covered</span></div>
         </div>
       </div>
     </div>
@@ -475,6 +453,81 @@
     </div>
   </section>
 
+  <!-- ================= CONSTRUCTION & RENOVATION ================= -->
+  <section id="construction">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Also By Tena Pro</p>
+        <h2 class="kinetic">Construction &amp; Renovation Services</h2>
+        <p class="lede" style="margin-top:20px;">Beyond spotless homes, Tena Pro Services also handles the projects that transform them — from new floors to finished outdoor spaces, with the same trusted team and attention to detail.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/></svg>
+          </div>
+          <h3>Porcelain Tile Flooring</h3>
+          <p>Durable, elegant tile installation for kitchens, bathrooms, and living spaces built to last.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>
+          </div>
+          <h3>Vinyl &amp; Laminate Flooring</h3>
+          <p>Budget-friendly, low-maintenance flooring installed cleanly and quickly, room by room.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 01-4 4H8a4 4 0 01-4-4v-3z"/><path d="M4 12V7a2 2 0 012-2h1"/><circle cx="7" cy="6" r="1"/></svg>
+          </div>
+          <h3>Bathroom Renovation</h3>
+          <p>From a simple refresh to a full remodel, we handle every detail of your bathroom upgrade.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="5" width="6" height="4"/><rect x="10" y="5" width="6" height="4"/><rect x="17" y="5" width="4" height="4"/><rect x="3" y="10" width="4" height="4"/><rect x="8" y="10" width="6" height="4"/><rect x="15" y="10" width="6" height="4"/></svg>
+          </div>
+          <h3>Backsplash Installation</h3>
+          <p>Custom kitchen and bathroom backsplashes that tie the whole space together.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3c-1 3-4 4-4 8a4 4 0 008 0c0-2-1-3-2-4 0 1-.5 2-1.5 2C11 8 12 5 12 3z"/><path d="M6 21h12"/></svg>
+          </div>
+          <h3>Fireplaces</h3>
+          <p>Fireplace installation and refresh projects that add warmth and character to any room.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-wrap">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 019 9H3a9 9 0 019-9z"/><path d="M12 12v7"/><path d="M10 21h4"/></svg>
+          </div>
+          <h3>Outdoor Living Areas</h3>
+          <p>Patio and outdoor living upgrades that extend your home's comfort outside.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="section--alt">
+    <div class="wrap about-grid">
+      <div class="about-photo">
+        <img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=900&q=80&auto=format&fit=crop" alt="Modern well-kept home exterior in a Melbourne, FL neighborhood">
+      </div>
+      <div>
+        <p class="eyebrow">About Tena Pro</p>
+        <h2 class="kinetic">A Reputation Built on Trust, One Home at a Time</h2>
+        <p class="lede" style="margin-top:24px;">Tena Pro Services Corp was founded on a simple idea: cleaning should feel effortless for the client and impeccable in the result. For three years, we've served homeowners, landlords, and business owners throughout Melbourne and the surrounding coastal communities, building our reputation one spotless home at a time. We don't cut corners, we don't rush, and we don't disappear after the job is done — every visit gets the same care as the first. That's why more than 100 clients have trusted us with the spaces that matter most to them.</p>
+        <div class="about-stats">
+          <div><b>3</b><span>Years in Business</span></div>
+          <div><b>100+</b><span>Clients Served</span></div>
+          <div><b>8</b><span>Cities Covered</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= GUARANTEE ================= -->
   <section>
     <div class="wrap">
@@ -509,7 +562,6 @@
         <p class="eyebrow">What Clients Say</p>
         <h2 class="kinetic">Trusted by Homeowners Across Brevard County</h2>
       </div>
-      <!-- Placeholder client quotes — swap with real testimonials from the Telegram screenshots -->
       <div class="testi-grid">
         <div class="testi-card">
           <div class="stars">
@@ -519,10 +571,10 @@
             <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
             <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
           </div>
-          <p>"Tena Pro has cleaned our home every two weeks for over a year. They're always on time, always thorough, and our house has never looked better."</p>
+          <p>"With the holiday season here, the company is busy, but Karol made an effort to get to my house and get it cleaned for me. I just got out of the hospital and I'm unable to clean up. They turned my house pristine — it's spotless, it smells wonderful. I couldn't recommend anyone better than Karol."</p>
           <div class="testi-who">
-            <img src="https://i.pravatar.cc/100?img=47" alt="Jennifer S.">
-            <div><b>Jennifer S.</b><span>Melbourne, FL</span></div>
+            <div class="testi-avatar">KR</div>
+            <div><b>Katherine R.</b><span>Verified Google Review</span></div>
           </div>
         </div>
         <div class="testi-card">
@@ -533,10 +585,10 @@
             <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
             <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
           </div>
-          <p>"We use Tena Pro for our Airbnb turnovers and they've never once let us down. Guests constantly comment on how spotless the place is."</p>
+          <p>"They listen to what I am most concerned about, what products to use, etc. Very satisfied — my house is clean without issues or finding problems after they have gone. The first cleaners I have found, and I let go more than 6, as I am very picky, that I have been completely happy with the price, courtesy, and on time."</p>
           <div class="testi-who">
-            <img src="https://i.pravatar.cc/100?img=12" alt="Marcus D.">
-            <div><b>Marcus D.</b><span>Cocoa Beach, FL</span></div>
+            <div class="testi-avatar">SS</div>
+            <div><b>Sharon S.</b><span>Verified Google Review</span></div>
           </div>
         </div>
         <div class="testi-card">
@@ -547,10 +599,10 @@
             <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
             <svg class="icon" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2l2.9 6.5L21 9l-5 4.6L17.5 21 12 17.3 6.5 21 8 13.6 3 9l6.1-.5z"/></svg>
           </div>
-          <p>"Professional from the first call to the final walkthrough. They cleaned our office space and it made a real difference for our team."</p>
+          <p>"Karol and the girls are amazing at their attention to detail when cleaning our home and have always been reliable and great at communication. Our house looks and smells fantastic every week they come. It's a big thing to trust strangers in your home, but I trust them implicitly and wouldn't have anyone else help us."</p>
           <div class="testi-who">
-            <img src="https://i.pravatar.cc/100?img=33" alt="Denise K.">
-            <div><b>Denise K.</b><span>Palm Bay, FL</span></div>
+            <div class="testi-avatar">AD</div>
+            <div><b>Alison D.</b><span>Verified Facebook Review</span></div>
           </div>
         </div>
       </div>
@@ -578,28 +630,8 @@
     </div>
   </section>
 
-  <!-- ================= OTHER SERVICES (secondary) ================= -->
-  <section class="section--alt">
-    <div class="wrap other-wrap">
-      <div>
-        <p class="eyebrow">Beyond Cleaning</p>
-        <h3 style="font-family:'Fraunces',serif; font-size:clamp(1.4rem,2.6vw,2rem); font-weight:600;">Ask Us About Our Additional Home Services</h3>
-        <p class="lede" style="margin-top:16px; max-width:640px;">Tena Pro Services also handles select home improvement projects for our cleaning clients — flooring installation, bathroom refreshes, and finishing touches that keep your home looking its best.</p>
-        <ul class="other-list">
-          <li>Porcelain Tile Flooring</li>
-          <li>Vinyl &amp; Laminate Flooring</li>
-          <li>Bathroom Renovation</li>
-          <li>Backsplash Installation</li>
-          <li>Fireplaces</li>
-          <li>Outdoor Living Areas</li>
-        </ul>
-      </div>
-      <a class="btn btn-ghost" href="#contact">Ask About These Services</a>
-    </div>
-  </section>
-
   <!-- ================= CONTACT ================= -->
-  <section id="contact">
+  <section id="contact" class="section--alt">
     <div class="wrap contact-grid">
       <div>
         <p class="eyebrow">Get In Touch</p>
@@ -651,6 +683,7 @@
             <option>Move In / Move Out</option>
             <option>Commercial Cleaning</option>
             <option>Airbnb / Vacation Rental</option>
+            <option>Flooring / Renovation</option>
             <option>Other</option>
           </select>
         </div>
@@ -677,17 +710,18 @@
       <div class="footer-cols">
         <div>
           <h5>Navigate</h5>
+          <a href="#services">Cleaning</a>
+          <a href="#construction">Construction</a>
           <a href="#about">About</a>
-          <a href="#services">Services</a>
           <a href="#areas">Service Area</a>
           <a href="#contact">Contact</a>
         </div>
         <div>
           <h5>Services</h5>
-          <a href="#services">Regular Cleaning</a>
-          <a href="#services">Deep Cleaning</a>
+          <a href="#services">Regular &amp; Deep Cleaning</a>
           <a href="#services">Move In / Move Out</a>
-          <a href="#services">Commercial &amp; Airbnb</a>
+          <a href="#construction">Flooring &amp; Renovation</a>
+          <a href="#construction">Bathrooms &amp; Backsplash</a>
         </div>
         <div>
           <h5>Connect</h5>
