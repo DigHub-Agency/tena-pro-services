@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel — Tena Pro Services</title>
+<link rel="icon" href="/logo-icon.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f5f8;color:#1c2333}
+  .login{min-height:100vh;display:grid;place-items:center;padding:20px}
+  .card{background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.08);padding:32px;width:100%;max-width:360px;text-align:center}
+  .card img{width:64px;margin-bottom:8px}
+  .card h1{font-size:20px;margin:0 0 20px}
+  input,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #d6dae3;border-radius:10px;background:#fff}
+  input:focus,textarea:focus{outline:2px solid #2a5bd7;border-color:transparent}
+  button{font:inherit;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600}
+  .primary{background:#1c2333;color:#fff}.primary:disabled{opacity:.5;cursor:default}
+  .ghost{background:transparent;color:#5b6475;padding:4px 8px;font-weight:500;font-size:12px}
+  .err{color:#c62828;font-size:14px;min-height:20px;margin-top:10px}
+  .app{display:none;height:100vh;grid-template-columns:420px 1fr;grid-template-rows:56px 1fr}
+  .top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:0 16px;background:#fff;border-bottom:1px solid #e3e6ec}
+  .top img{height:30px}.top b{flex:1}
+  .status{font-size:13px;color:#5b6475}
+  .side{overflow:auto;padding:16px;border-right:1px solid #e3e6ec;background:#fafbfc}
+  .preview{position:relative;background:#e9ebf0}
+  .preview iframe{width:100%;height:100%;border:0;background:#fff}
+  details{background:#fff;border:1px solid #e3e6ec;border-radius:12px;margin-bottom:10px}
+  summary{padding:12px 14px;font-weight:600;cursor:pointer;font-size:14px}
+  .fields{padding:0 14px 14px}
+  .f{margin-top:12px}
+  .f .lbl{display:flex;justify-content:space-between;align-items:center;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#7a8394;margin-bottom:4px}
+  .f.changed .lbl{color:#2a5bd7}
+  .f textarea{min-height:42px;resize:vertical;font-size:14px}
+  .f.flash textarea,.f.flash input{outline:3px solid #e94e77}
+  .thumb{display:block;width:100%;max-height:120px;object-fit:cover;border-radius:8px;margin-bottom:6px;background:#eee}
+  .hint{font-size:12px;color:#7a8394;margin:4px 0 12px}
+  .tabs{display:none}
+  @media (max-width:900px){
+    .app{grid-template-columns:1fr;grid-template-rows:56px 44px 1fr}
+    .tabs{display:flex;background:#fff;border-bottom:1px solid #e3e6ec}
+    .tabs button{flex:1;border-radius:0;background:none;color:#5b6475}
+    .tabs button.on{color:#1c2333;box-shadow:inset 0 -2px #1c2333}
+    .side,.preview{grid-column:1;grid-row:3}
+    .app.show-preview .side{visibility:hidden}
+    .app:not(.show-preview) .preview{visibility:hidden}
+    .top .status{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+  <form class="card" id="loginForm">
+    <img src="/logo-icon.png" alt="">
+    <h1>Painel Tena Pro Services</h1>
+    <input type="password" id="pw" placeholder="Senha" autocomplete="current-password" autofocus>
+    <button class="primary" style="width:100%;margin-top:12px" id="loginBtn">Entrar</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</div>
+
+<div class="app" id="app">
+  <div class="top">
+    <img src="/logo-icon.png" alt=""><b>Painel do site</b>
+    <span class="status" id="status"></span>
+    <a href="/" target="_blank" class="ghost" style="text-decoration:none">Ver site ↗</a>
+    <button class="primary" id="saveBtn" disabled>Salvar</button>
+    <button class="ghost" id="logout">Sair</button>
+  </div>
+  <div class="tabs"><button class="on" data-tab="edit">Editar</button><button data-tab="preview">Visualizar</button></div>
+  <div class="side" id="side">
+    <p class="hint">Clique em qualquer texto ou foto na pré-visualização para ir direto ao campo. As mudanças aparecem na hora — clique em <b>Salvar</b> para publicar.</p>
+    <div id="form">Carregando…</div>
+  </div>
+  <div class="preview"><iframe id="frame" title="Pré-visualização"></iframe></div>
+</div>
+
+<script>
+(function () {
+  var SITE = 'tena-pro-services';
+  var SB_URL = 'https://ismevncqzkdybmuepfvh.supabase.co';
+  var SB_KEY = 'sb_publishable_4ReC_ujpwdPOh4fn41To8w__-kJBkOO';
+  var H = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
+  var $ = function (id) { return document.getElementById(id); };
+  var pw = sessionStorage.getItem('tena-admin-pw');
+  var data = { text: {}, img: {}, phone: '', email: '' };
+  var saved = '';
+  var schema = null, defaults = {};
+
+  function rpc(fn, body) {
+    return fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: H, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || 'Erro'); return j; }); });
+  }
+
+  $('loginForm').onsubmit = function (e) {
+    e.preventDefault();
+    var v = $('pw').value; $('loginBtn').disabled = true; $('loginErr').textContent = '';
+    rpc('site_check_password', { p_site: SITE, p_password: v }).then(function (ok) {
+      if (!ok) throw new Error('Senha incorreta');
+      pw = v; sessionStorage.setItem('tena-admin-pw', v); boot();
+    }).catch(function (err) { $('loginErr').textContent = err.message; })
+      .finally(function () { $('loginBtn').disabled = false; });
+  };
+  $('logout').onclick = function () { sessionStorage.removeItem('tena-admin-pw'); location.reload(); };
+
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      $('app').classList.toggle('show-preview', b.dataset.tab === 'preview');
+    };
+  });
+
+  function boot() {
+    $('login').style.display = 'none'; $('app').style.display = 'grid';
+    fetch(SB_URL + '/rest/v1/site_content?site_id=eq.' + SITE + '&select=data', { headers: H, cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (rows) {
+        var d = rows && rows[0] ? rows[0].data : {};
+        data = { text: d.text || {}, img: d.img || {}, phone: d.phone || '', email: d.email || '' };
+        saved = JSON.stringify(data);
+        $('frame').src = '/?cms-preview=1&t=' + Date.now();
+      });
+  }
+
+  var timer;
+  function push() {
+    clearTimeout(timer);
+    timer = setTimeout(function () { $('frame').contentWindow.postMessage({ type: 'cms:apply', data: data }, '*'); }, 150);
+    var dirty = JSON.stringify(data) !== saved;
+    $('saveBtn').disabled = !dirty;
+    $('status').textContent = dirty ? 'Alterações não salvas' : 'Tudo salvo';
+  }
+
+  function plain(html) { var d = document.createElement('div'); d.innerHTML = html; return d.textContent.trim().replace(/\s+/g, ' '); }
+  var TAGS = { h1: 'Título principal', h2: 'Título', h3: 'Subtítulo', h4: 'Subtítulo', p: 'Texto', li: 'Item', a: 'Botão / link', b: 'Número', span: 'Legenda', label: 'Rótulo', blockquote: 'Depoimento', cite: 'Autor' };
+
+  function field(label, value, def, onInput, isImg) {
+    var w = document.createElement('div'); w.className = 'f';
+    var l = document.createElement('div'); l.className = 'lbl';
+    l.innerHTML = '<span>' + label + '</span>';
+    var reset = document.createElement('button'); reset.type = 'button'; reset.className = 'ghost'; reset.textContent = 'restaurar';
+    l.appendChild(reset); w.appendChild(l);
+    var thumb;
+    if (isImg) { thumb = document.createElement('img'); thumb.className = 'thumb'; thumb.src = value || def; w.appendChild(thumb); }
+    var inp = document.createElement(isImg ? 'input' : 'textarea');
+    if (isImg) inp.placeholder = 'Cole o link (URL) da nova foto';
+    inp.value = value || (isImg ? '' : def);
+    function mark() { w.classList.toggle('changed', !!inp.value && inp.value !== def); reset.style.visibility = w.classList.contains('changed') ? 'visible' : 'hidden'; }
+    inp.oninput = function () { onInput(inp.value === def ? '' : inp.value); if (thumb) thumb.src = inp.value || def; mark(); push(); };
+    reset.onclick = function () { inp.value = isImg ? '' : def; inp.oninput(); };
+    if (!isImg) { var fit = function () { inp.style.height = 'auto'; inp.style.height = inp.scrollHeight + 2 + 'px'; }; inp.addEventListener('input', fit); setTimeout(fit, 0); }
+    mark(); w.appendChild(inp); return w;
+  }
+
+  function build() {
+    var form = $('form'); form.innerHTML = '';
+    var groups = {}, order = [];
+    var g0 = document.createElement('details'); g0.open = true;
+    g0.innerHTML = '<summary>Contato (aplica no site inteiro)</summary>';
+    var f0 = document.createElement('div'); f0.className = 'fields';
+    f0.appendChild(field('Telefone', data.phone, defaults.phone, function (v) { data.phone = v; }));
+    f0.appendChild(field('E-mail', data.email, defaults.email, function (v) { data.email = v; }));
+    g0.appendChild(f0); form.appendChild(g0);
+    schema.forEach(function (s) {
+      if (!groups[s.section]) {
+        var d = document.createElement('details'); d.open = s.section === 'Topo (Hero)'; d.innerHTML = '<summary>' + s.section + '</summary>';
+        var fs = document.createElement('div'); fs.className = 'fields'; d.appendChild(fs);
+        d.ontoggle = function () { if (d.open) $('frame').contentWindow.postMessage({ type: 'cms:scroll', key: s.key }, '*'); };
+        groups[s.section] = fs; order.push(d); form.appendChild(d);
+      }
+      var isImg = s.kind === 'img';
+      var label = isImg ? 'Foto' : (TAGS[s.tag] || 'Texto');
+      var bucket = isImg ? data.img : data.text;
+      var el = field(label, bucket[s.key], s.def, function (v) { if (v) bucket[s.key] = v; else delete bucket[s.key]; }, isImg);
+      el.id = 'f-' + s.key;
+      el.querySelector('textarea,input').addEventListener('focus', function () { $('frame').contentWindow.postMessage({ type: 'cms:scroll', key: s.key }, '*'); });
+      groups[s.section].appendChild(el);
+    });
+    push();
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.source !== $('frame').contentWindow) return;
+    var m = e.data || {};
+    if (m.type === 'cms:schema') { schema = m.fields; defaults = m.defaults; build(); }
+    if (m.type === 'cms:focus') {
+      var f = $('f-' + m.key); if (!f) return;
+      f.closest('details').open = true;
+      document.querySelector('.tabs button[data-tab="edit"]').click();
+      f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      f.classList.add('flash'); setTimeout(function () { f.classList.remove('flash'); }, 1200);
+      f.querySelector('textarea,input').focus({ preventScroll: true });
+    }
+  });
+
+  $('saveBtn').onclick = function () {
+    $('saveBtn').disabled = true; $('status').textContent = 'Salvando…';
+    rpc('site_save_content', { p_site: SITE, p_password: pw, p_data: data }).then(function () {
+      saved = JSON.stringify(data); push(); $('status').textContent = 'Salvo e publicado ✓';
+    }).catch(function (err) {
+      $('status').textContent = 'Erro ao salvar: ' + err.message; $('saveBtn').disabled = false;
+      if (/password/.test(err.message)) { sessionStorage.removeItem('tena-admin-pw'); }
+    });
+  };
+  window.addEventListener('beforeunload', function (e) { if (JSON.stringify(data) !== saved) { e.preventDefault(); e.returnValue = ''; } });
+
+  if (pw) rpc('site_check_password', { p_site: SITE, p_password: pw }).then(function (ok) { if (ok) boot(); });
+})();
+</script>
+</body>
+</html>
